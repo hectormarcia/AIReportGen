@@ -1,0 +1,39 @@
+{
+  "Version": 1,
+  "Hash": "0ewDZuDUK0FWkSPCmRdKbmj7Tg4AuuGbSUNi8qmtiuw=",
+  "Source": "ReportGen",
+  "BasePath": "_content/ReportGen",
+  "Mode": "Default",
+  "ManifestType": "Build",
+  "ReferencedProjectsConfiguration": [],
+  "DiscoveryPatterns": [
+    {
+      "Name": "ReportGen\\wwwroot",
+      "Source": "ReportGen",
+      "ContentRoot": "C:\\Users\\hmarcia-t1\\source\\repos\\ReportGen\\ReportGen\\wwwroot\\",
+      "BasePath": "_content/ReportGen",
+      "Pattern": "**"
+    }
+  ],
+  "Assets": [
+    {
+      "Identity": "C:\\Users\\hmarcia-t1\\source\\repos\\ReportGen\\ReportGen\\wwwroot\\index.html",
+      "SourceId": "ReportGen",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\hmarcia-t1\\source\\repos\\ReportGen\\ReportGen\\wwwroot\\",
+      "BasePath": "_content/ReportGen",
+      "RelativePath": "index.html",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "PreferTarget",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\index.html"
+    }
+  ]
+}

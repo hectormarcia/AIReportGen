@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>AI Maintenance Report Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        h1 {
+            margin-bottom: 0.5rem;
+        }
+
+        .field {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        input[type="text"],
+        textarea {
+            width: 100%;
+            padding: 0.5rem;
+            box-sizing: border-box;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 0.6rem 1.2rem;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        #result {
+            margin-top: 2rem;
+            padding: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            background: #fafafa;
+        }
+    </style>
+</head>
+<body>
+    <h1>AI Maintenance Report Generator</h1>
+    <p>Enter visit details and notes. Optionally attach a CSV with measurements.</p>
+
+    <form id="report-form">
+        <div class="field">
+            <label for="siteName">Site Name</label>
+            <input id="siteName" name="siteName" type="text" required />
+        </div>
+
+        <div class="field">
+            <label for="assetName">Asset / System</label>
+            <input id="assetName" name="assetName" type="text" required />
+        </div>
+
+        <div class="field">
+            <label for="technicianName">Technician Name</label>
+            <input id="technicianName" name="technicianName" type="text" required />
+        </div>
+
+        <div class="field">
+            <label for="notes">Technician Notes</label>
+            <textarea id="notes" name="notes" placeholder="Describe what you observed, actions taken, etc." required></textarea>
+        </div>
+
+        <div class="field">
+            <label for="csvFile">Measurement CSV (optional)</label>
+            <input id="csvFile" name="csvFile" type="file" accept=".csv" />
+        </div>
+
+        <button type="submit">Generate Report</button>
+    </form>
+
+    <div id="status"></div>
+
+    <h2>Generated Report</h2>
+    <div id="result">
+        <em>No report generated yet.</em>
+    </div>
+
+    <script>
+    const form = document.getElementById("report-form");
+    const resultDiv = document.getElementById("result");
+    const statusDiv = document.getElementById("status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      statusDiv.textContent = "Generating report...";
+      resultDiv.innerHTML = "";
+
+      const formData = new FormData(form);
+
+      try {
+        const response = await fetch("/api/generate-report", {
+          method: "POST",
+          body: formData,
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to generate report");
+        }
+
+        const html = await response.text();
+        resultDiv.innerHTML = html;
+        statusDiv.textContent = "";
+      } catch (err) {
+        console.error(err);
+        statusDiv.textContent = "Error generating report. Check console.";
+      }
+    });
+    </script>
+</body>
+</html>
